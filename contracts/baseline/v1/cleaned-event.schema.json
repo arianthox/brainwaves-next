@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CleanedEventV1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "correlation_id",
+    "occurred_at",
+    "source",
+    "device_id",
+    "session_id",
+    "sequence_no",
+    "payload",
+    "meta"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "event_id": {"type": "string"},
+    "correlation_id": {"type": "string"},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "source": {"type": "string"},
+    "device_id": {"type": "string"},
+    "session_id": {"type": "string"},
+    "sequence_no": {"type": "integer"},
+    "payload": {"type": "object"},
+    "meta": {"type": "object", "additionalProperties": {"type": "string"}}
+  }
+}

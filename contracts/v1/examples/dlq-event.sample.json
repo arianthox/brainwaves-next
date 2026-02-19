@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "event_id": "a7539ca1-cc3d-45df-8194-ae9212f4cb35",
+  "correlation_id": "corr-raw-001",
+  "occurred_at": "2026-02-18T14:00:05Z",
+  "source": "ingest-service",
+  "device_id": "device-123",
+  "session_id": "session-abc",
+  "sequence_no": 64,
+  "payload": {"error_code": "BUS_PUBLISH_FAILED", "error_message": "nats unavailable"},
+  "meta": {"dlq": "true"}
+}

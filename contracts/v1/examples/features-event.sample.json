@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "event_id": "99b02f16-85c9-4f89-9397-89db0903d9c7",
+  "correlation_id": "corr-raw-001",
+  "occurred_at": "2026-02-18T14:00:03Z",
+  "source": "signal-processor",
+  "device_id": "device-123",
+  "session_id": "session-abc",
+  "sequence_no": 64,
+  "payload": {"bandpower_alpha": 0.28, "bandpower_beta": 0.41, "blink_strength": 0.62},
+  "meta": {"stage": "features"}
+}

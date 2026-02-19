@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "event_id": "c78f86b8-6f7a-4ae7-8f56-14058dbf998f",
+  "correlation_id": "corr-raw-001",
+  "occurred_at": "2026-02-18T14:00:04Z",
+  "source": "inference-service",
+  "device_id": "device-123",
+  "session_id": "session-abc",
+  "sequence_no": 64,
+  "payload": {"event_type": "blink_detected", "confidence": 0.87, "detector_version": "rule-v1"},
+  "meta": {"stage": "inference"}
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "event_id": "2cbaf3e9-7af0-43bc-b026-dd70fbc8e2b5",
+  "correlation_id": "corr-raw-001",
+  "occurred_at": "2026-02-18T14:00:00Z",
+  "source": "flutter",
+  "device_id": "device-123",
+  "session_id": "session-abc",
+  "sequence_no": 1,
+  "payload": {"raw_eeg": [1, 2, 3, 4]},
+  "meta": {"sdk": "neuro-sky-sdk"}
+}

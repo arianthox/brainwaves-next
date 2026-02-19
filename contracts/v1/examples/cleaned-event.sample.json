@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "event_id": "d5de1d10-f2b5-4a52-bfd5-f3a1d6fac5ed",
+  "correlation_id": "corr-raw-001",
+  "occurred_at": "2026-02-18T14:00:01Z",
+  "source": "signal-processor",
+  "device_id": "device-123",
+  "session_id": "session-abc",
+  "sequence_no": 1,
+  "payload": {"quality_score": 0.94, "filtered_signal": [1, 2, 2, 4]},
+  "meta": {"stage": "cleaned"}
+}

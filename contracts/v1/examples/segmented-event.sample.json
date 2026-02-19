@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "event_id": "df801f07-78d7-4f14-95f2-3d53f2a352d7",
+  "correlation_id": "corr-raw-001",
+  "occurred_at": "2026-02-18T14:00:02Z",
+  "source": "signal-processor",
+  "device_id": "device-123",
+  "session_id": "session-abc",
+  "sequence_no": 64,
+  "payload": {"window_size": 256, "window_step": 64, "window_index": 1},
+  "meta": {"stage": "segmented"}
+}
