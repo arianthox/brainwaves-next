@@ -1,0 +1,22 @@
+# Go
+bin/
+dist/
+*.test
+coverage.out
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# IDE/OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local data
+data/
+tmp/
+**/data/object-store/
