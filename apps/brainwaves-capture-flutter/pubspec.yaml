@@ -1,0 +1,22 @@
+name: brainwaves_capture_flutter
+description: Flutter capture client for BrainWaves using NeuroSky Android bridge.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.5.0+1
+  flutter_secure_storage: ^9.2.2
+  uuid: ^4.4.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
