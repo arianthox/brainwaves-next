@@ -1,0 +1,129 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: timescale/timescaledb:2.15.3-pg16
+    environment:
+      POSTGRES_DB: brainwaves
+      POSTGRES_USER: brainwaves
+      POSTGRES_PASSWORD: brainwaves
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brainwaves -d brainwaves"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  nats:
+    image: nats:2.10-alpine
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.105.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ../otel/collector-config.yaml:/etc/otelcol/config.yaml
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+
+  prometheus:
+    image: prom/prometheus:v2.54.0
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  loki:
+    image: grafana/loki:3.1.1
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+
+  grafana:
+    image: grafana/grafana:11.1.4
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+
+  api-gateway:
+    build:
+      context: ../..
+      dockerfile: infra/docker.api-gateway.Dockerfile
+    environment:
+      PORT: "8080"
+      JWT_STATIC_TOKEN: brainwaves-local-token
+      INGEST_URL: http://ingest-service:8081
+      NATS_URL: nats://nats:4222
+      POSTGRES_DSN: postgres://brainwaves:brainwaves@postgres:5432/brainwaves?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  ingest-service:
+    build:
+      context: ../..
+      dockerfile: infra/docker.ingest-service.Dockerfile
+    environment:
+      PORT: "8081"
+      JWT_STATIC_TOKEN: brainwaves-local-token
+      NATS_URL: nats://nats:4222
+      POSTGRES_DSN: postgres://brainwaves:brainwaves@postgres:5432/brainwaves?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_started
+    ports:
+      - "8081:8081"
+
+  signal-processor:
+    build:
+      context: ../..
+      dockerfile: infra/docker.signal-processor.Dockerfile
+    environment:
+      NATS_URL: nats://nats:4222
+      POSTGRES_DSN: postgres://brainwaves:brainwaves@postgres:5432/brainwaves?sslmode=disable
+    depends_on:
+      nats:
+        condition: service_started
+
+  inference-service:
+    build:
+      context: ../..
+      dockerfile: infra/docker.inference-service.Dockerfile
+    environment:
+      NATS_URL: nats://nats:4222
+      POSTGRES_DSN: postgres://brainwaves:brainwaves@postgres:5432/brainwaves?sslmode=disable
+    depends_on:
+      nats:
+        condition: service_started
+
+  ml-orchestrator:
+    build:
+      context: ../..
+      dockerfile: infra/docker.ml-orchestrator.Dockerfile
+    environment:
+      PORT: "8084"
+      JWT_STATIC_TOKEN: brainwaves-local-token
+      OBJECT_STORE_PATH: /data/object-store
+      MODEL_REGISTRY_URL: http://ml-orchestrator:8084
+    volumes:
+      - mldata:/data
+    ports:
+      - "8084:8084"
+
+volumes:
+  pgdata:
+  mldata:
